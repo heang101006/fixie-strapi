@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "service_reviews",
+  "info": {
+    "singularName": "service-review",
+    "pluralName": "service-reviews",
+    "displayName": "ServiceReview"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "rating": {
+      "type": "integer",
+      "required": true
+    },
+    "comment": {
+      "type": "text"
+    },
+    "service": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::service.service",
+      "inversedBy": "service_reviews"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "service_reviews"
+    },
+    "booking": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::booking.booking",
+      "mappedBy": "service_review"
+    }
+  }
+}
